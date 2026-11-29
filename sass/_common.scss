@@ -1267,6 +1267,7 @@ button.color {
 list row button.image-button:not(.flat) {
   @extend %undecorated_button;
   &:hover { @include button(hover); }
+  &:focus { @include button(focused); }
   &:active,
   &:checked { @include button(active); }
 }
