@@ -163,7 +163,7 @@ $osd_bg_color: gtkalpha(gtkshade($bg_color, 0.8), 0.9);
 $osd_base_color: gtkalpha($base_color, 0.9);
 $osd_borders_color: gtkalpha($osd_fg_color, 0.1);
 
-$selected_tab_fg_color: $fg_color;
+$selected_tab_fg_color: selected_tab_fg_color();
 $selected_tab_bg_color: selected_tab_bg_color();
 $tab_hover_bg: gtkalpha($selected_bg_color, 0.2);
 $tabbar_bg_color : gtkcolor("@tabbar_bg_color");
@@ -223,7 +223,7 @@ $backdrop_borders_color: gtkcolor("@unfocused_borders");
 $backdrop_dark_fill: gtkshade($backdrop_bg_color, 0.8);
 $backdrop_light_fill: gtkmix($backdrop_fg_color, $backdrop_bg_color, 0.2); //FIXME
 
-$backdrop_selected_tab_fg_color: $backdrop_fg_color;
+$backdrop_selected_tab_fg_color: selected_tab_fg_color(backdrop=true);
 $backdrop_selected_tab_bg_color: selected_tab_bg_color(backdrop=true);
 $backdrop_tabbar_bg_color: $tabbar_bg_color;
 

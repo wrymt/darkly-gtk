@@ -30,6 +30,22 @@ $color_suffix: _breeze;
     }
 }
 
+@function selected_tab_fg_color($backdrop:false) {
+    @if $backdrop==false {
+        @if $DarklyrcTabUseHighlightColor and not $DarklyrcTabBarAltStyle {
+            @return gtkcolor("@theme_selected_fg_color");
+        } @else {
+            @return gtkcolor("@theme_fg_color");
+        };
+    } @else {
+        @if $DarklyrcTabUseHighlightColor and not $DarklyrcTabBarAltStyle {
+            @return gtkcolor("@theme_unfocused_selected_fg_color");
+        } @else {
+            @return gtkcolor("@theme_unfocused_fg_color");
+        };
+    }
+}
+
 @function selected_tab_bg_color($backdrop:false) {
     @if $backdrop==false {
         @if $DarklyrcTabUseHighlightColor { @return #{$selected_bg_color}; }
