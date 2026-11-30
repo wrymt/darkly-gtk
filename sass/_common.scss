@@ -801,7 +801,11 @@ button {
           @include button(flat-active);
         }
       }
-      &:focus:not(:hover):not(:checked) { background-color: transparent; box-shadow: none;} // FIXME needs some kind of focus indication
+      &:focus:not(:hover):not(:checked) {
+        transition: $button_transition;
+
+        @include button(flat-focused)
+      }
       &:checked { @include button(flat-active); }
       &:backdrop:checked { @include button(backdrop-flat-active); }
       &:checked:hover { @include button(flat-hover); }
@@ -1267,6 +1271,7 @@ button.color {
 list row button.image-button:not(.flat) {
   @extend %undecorated_button;
   &:hover { @include button(hover); }
+  &:focus { @include button(focused); }
   &:active,
   &:checked { @include button(active); }
 }
