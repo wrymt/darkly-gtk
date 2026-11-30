@@ -152,7 +152,6 @@ uninstall () {
     exit 0
 }
 
-[ $# -eq 0 ] && show_help
 while getopts ":d:lh:u" arg; do
     case $arg in
         d)
