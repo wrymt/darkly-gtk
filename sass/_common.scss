@@ -1880,6 +1880,10 @@ headerbar {
     &:backdrop { color: $backdrop_titlebar_fg_color; }
   }
 
+  > menubar {
+    background-color: transparent;
+  }
+
   .selection-mode &,
   &.selection-mode {
     color: $selected_fg_color;
@@ -2048,7 +2052,8 @@ headerbar {
     separator:not(.sidebar),
     button,
     menubutton,
-    splitbutton {
+    splitbutton,
+    > menubar {
       margin-top: $_hb_btn_pad;
       margin-bottom: $_hb_btn_pad;
     }
