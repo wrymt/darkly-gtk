@@ -166,7 +166,7 @@ toggle-group {
 
       &:checked {
         background-color: $selected_color;
-        color: inherit;
+        color: $selected_fg_color;
         box-shadow: none;
 
         &:hover {

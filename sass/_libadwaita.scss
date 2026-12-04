@@ -59,6 +59,7 @@ $window_outline_color: $top_hilight;
   --window-radius: #{$window_radius};
 
   --accent-color: #{$selected_bg_color};
+  --accent-fg-color: #{$selected_fg_color};
   --accent-bg-color: var(--accent-color);
 
   --destructive-color: #{$destructive_color};
