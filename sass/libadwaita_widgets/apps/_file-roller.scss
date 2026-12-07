@@ -1,0 +1,23 @@
+.locationbar {
+	padding: 5px;
+}
+
+.extra-widget {
+	padding: 10px;
+}
+
+.dialog-content {
+	padding: 15px;
+
+  &.small-padding { padding: 5px; }
+}
+
+.fr-sidebar {
+	padding: 4px;
+
+  &-row {
+    border-radius: $radius;
+    padding: 5px 12px;
+    margin: 1px 0;
+  }
+}

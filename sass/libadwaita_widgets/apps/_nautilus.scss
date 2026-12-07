@@ -1,0 +1,9 @@
+.nautilus-window.view {
+  color: $fg_color;
+  background-color: $bg_color;
+
+  &:backdrop {
+    color: $backdrop_fg_color;
+    background-color: $backdrop_bg_color;
+  }
+}
