@@ -4614,6 +4614,8 @@ messagedialog {
     background-color: $bg_color;
     border-top-left-radius: $window_radius;
     border-top-right-radius: $window_radius;
+
+    &:backdrop { background-color: $backdrop_bg_color; }
   }
 
   padding: 5px;
