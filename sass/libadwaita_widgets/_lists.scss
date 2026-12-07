@@ -365,6 +365,17 @@ row.button {
         background-image: image(RGB(0 0 6 / 20%));
       }
 
+      &:backdrop {
+        opacity: var(--dim-opacity);
+        color: var(--accent-fg-color);
+        background-color: var(--accent-bg-color);
+      }
+
+      &:disabled {
+        opacity: var(--disabled-opacity);
+        &:backdrop { opacity: calc(var(--disabled-opacity) * 0.8) }
+      }
+
       &.has-open-popup {
         background-color: var(--accent-bg-color);
         background-image: image(color-mix(in srgb, currentColor 10%, transparent));
@@ -373,6 +384,7 @@ row.button {
 
     &:disabled {
       opacity: var(--disabled-opacity);
+      &:backdrop { opacity: calc(var(--disabled-opacity) * 0.8) }
 
       > box > .icon:disabled,
       > box > label:disabled {
