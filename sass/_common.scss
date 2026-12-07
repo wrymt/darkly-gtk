@@ -913,11 +913,25 @@ button {
   @at-root %button_selected, & {
 
     @at-root %button_selected_flat, &.flat {
-      row:selected & {
+      row:selected &, row:active & {
         &:not(:active):not(:checked):not(:hover):not(disabled) {
           color: $selected_fg_color;
 
-          &:backdrop { color: $backdrop_fg_color; }
+          &:backdrop { color: $backdrop_selected_fg_color; }
+        }
+        &:hover,
+        &:focus:hover {
+          color: $selected_fg_color;
+          background-color: gtkalpha($selected_fg_color, 0.3);
+        }
+        &:focus,
+        &:focus:not(:hover):not(:checked) {
+          background-color: gtkalpha($selected_fg_color, 0.2);
+        }
+        &:active:hover,
+        &:checked {
+          color: $selected_bg_color;
+          background-color: $selected_fg_color;
         }
       }
     }
@@ -3613,7 +3627,8 @@ treeview.view radio { &, &:selected { &:focus, & { @extend %radio; }}} // This i
     &:disabled { background-color: gtkalpha($backdrop_light_fill, 0.4); }
   }
 
-  row:selected & { &:disabled, & { background-color: gtkalpha($selected_fg_color, 0.4); } }
+  row:selected &,
+  row:active:hover & { &:disabled, & { background-color: gtkalpha($selected_fg_color, 0.4); } }
 
   // OSD
   .osd & {
@@ -3716,7 +3731,8 @@ scale {
 
     @extend %scale_highlight;
 
-    row:selected & { &:disabled, & { background-color: $selected_fg_color; } }
+    row:selected &,
+    row:active:hover & { &:disabled, & { background-color: $selected_fg_color; } }
   }
 
   // this is another differently styled part of the backing bit, the most relevant use case is for example
@@ -4261,7 +4277,10 @@ row {
 
     &:hover { background-color: gtkalpha($selected_bg_color, 0.2); }
 
-    &:active { background-color: $selected_bg_color; }
+    &:active {
+      color: $selected_fg_color;
+      background-color: $selected_bg_color;
+    }
 
     &:backdrop:hover { background-color: transparent; }
 
@@ -4708,7 +4727,11 @@ stacksidebar {
 
     @if $gtkver!="3" { @include focus-ring(); }
 
-    &.activatable:hover { background-color: $sidebar_hover_bg; }
+    &.activatable:hover {
+      background-color: $sidebar_hover_bg;
+
+      &:active { background-color: $selected_bg_color; }
+    }
 
     > label {
       min-height: 26px;
@@ -4766,7 +4789,7 @@ separator.sidebar {
       margin: 0 ($radius / 2) 2px;
       @include focus-ring($focus-state: ':focus-visible:focus-within');
 
-      &:hover {
+      &:hover:not(:active):not(:selected) {
         background-color: $sidebar_hover_bg;
       }
       &:selected {
@@ -4801,7 +4824,11 @@ placessidebar {
     // will make the animation of the new bookmark row jump
     > revealer { padding: 0 6px; }
 
-    &.activatable:hover { background-color: $sidebar_hover_bg; }
+    &.activatable:hover:not(:selected) {
+      background-color: $sidebar_hover_bg;
+
+      &:active { background-color: $selected_bg_color; }
+    }
 
     &:selected { color: $selected_fg_color; }
 
