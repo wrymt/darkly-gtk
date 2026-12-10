@@ -1398,8 +1398,8 @@ spinbutton {
 
       image { color: inherit; }
 
-      &:hover, &:focused:hover { color: $selected_bg_color; }
-      &:focused { color: $text_color; }
+      &:hover, &:focus:hover { color: $selected_bg_color; }
+      &:focus { color: $text_color; }
     }
   }
 
