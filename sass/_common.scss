@@ -1764,13 +1764,13 @@ windowcontrols > button.image-button {
   @extend %button_basic;
   @extend %button_basic_flat;
 
-  $titlebutton-size: 18px 18px;
+  $titlebutton-size: 18px;
 
   border-radius: 9999px;
   padding: 0;
   margin: 0;
-  min-width: 18px;
-  min-height: 18px;
+  min-width: $titlebutton-size;
+  min-height: $titlebutton-size;
   box-shadow: none;
 
   color: $titlebar_fg_color;
@@ -1779,56 +1779,85 @@ windowcontrols > button.image-button {
 
   background-position: center;
   background-repeat: no-repeat;
-  background-size: $titlebutton-size;
+  background-size: $titlebutton-size $titlebutton-size;
 
-  &.close {
-    background-image: -gtk-recolor(url("./darkly-gtk-assets/close-symbolic.svg"));
-  }
-
-  &.maximize {
-    background-image: -gtk-recolor(url("./darkly-gtk-assets/maximize-symbolic.svg"));
-  }
-
-  &.minimize {
-    background-image: -gtk-recolor(url("./darkly-gtk-assets/minimize-symbolic.svg"));
-  }
-
-  .maximized &.maximize {
-    background-image: -gtk-recolor(url("./darkly-gtk-assets/restore-symbolic.svg"));
-  }
-
-  &:backdrop {
-    color: $backdrop_titlebar_fg_color;
-    background-color: transparent;
+  &:hover, &:backdrop {
     box-shadow: none;
   }
 
-  &:hover {
-    color: $titlebar_bg_color;
-    background-color: $titlebar_fg_color;
-    box-shadow: none;
+  @if not $DarklyrcTrafficLights {
+    &.close {
+      background-image: -gtk-recolor(url("./darkly-gtk-assets/close-symbolic.svg"));
+    }
+
+    &.maximize {
+      background-image: -gtk-recolor(url("./darkly-gtk-assets/maximize-symbolic.svg"));
+    }
+
+    &.minimize {
+      background-image: -gtk-recolor(url("./darkly-gtk-assets/minimize-symbolic.svg"));
+    }
+
+    .maximized &.maximize {
+      background-image: -gtk-recolor(url("./darkly-gtk-assets/restore-symbolic.svg"));
+    }
 
     &:backdrop {
-      color: $backdrop_titlebar_bg_color;
-      background-color: $backdrop_titlebar_fg_color;
+      color: $backdrop_titlebar_fg_color;
+      background-color: transparent;
     }
-  }
-  &.close:hover {
-    background-color: gtkmix($close_button_bg, white, 0.8);
-  }
-  &:active:hover {
-    color: $titlebar_bg_color;
-    background-color: gtkalpha($titlebar_fg_color, 0.3);
-    animation: none;
 
-    &:backdrop {
-      color: $backdrop_titlebar_bg_color;
-      background-color: gtkalpha($backdrop_titlebar_fg_color,  0.3);
+    &:hover {
+      color: $titlebar_bg_color;
+      background-color: $titlebar_fg_color;
+
+      &:backdrop {
+        color: $backdrop_titlebar_bg_color;
+        background-color: $backdrop_titlebar_fg_color;
+      }
     }
-  }
-  &.close:active:hover {
-    color: $titlebar_bg_color;
-    background-color: gtkmix($close_button_bg, black, 0.8);
+    &.close:hover {
+      background-color: gtkmix($close_button_bg, white, 0.8);
+    }
+    &:active:hover {
+      color: $titlebar_bg_color;
+      background-color: gtkalpha($titlebar_fg_color, 0.3);
+      animation: none;
+
+      &:backdrop {
+        color: $backdrop_titlebar_bg_color;
+        background-color: gtkalpha($backdrop_titlebar_fg_color,  0.3);
+      }
+    }
+    &.close:active:hover {
+      color: $titlebar_bg_color;
+      background-color: gtkmix($close_button_bg, black, 0.8);
+    }
+  } @else {
+    @each $type, $_bg in
+    ('close', $error_color),
+    ('maximize', $success_color),
+    ('minimize', $warning_color) {
+      &.#{$type} {
+        background-color: $_bg;
+        &:active {
+          background-color: gtkmix($_bg, black, 0.7);
+        }
+        &:hover, &:active {
+          color: $bg_color;
+          background-image: -gtk-recolor(url("./darkly-gtk-assets/traffic-lights-#{$type}-symbolic.svg"));
+        }
+        &:backdrop {
+          background-color: $button_bg_color;
+        }
+      }
+    }
+
+    .maximized &.maximize {
+      &:hover, &:active {
+        background-image: -gtk-recolor(url("./darkly-gtk-assets/traffic-lights-restore-symbolic.svg"));
+      }
+    }
   }
 
   // .selection-mode & {
